@@ -1,0 +1,435 @@
+/* Aqueduct: public page ---------------------------------------------------- */
+
+:root {
+  --purple-950: #150733;
+  --purple-900: #1f0a49;
+  --purple-800: #2b1160;
+  --purple-600: #5a2bb5;
+  --purple-400: #9b74ea;
+
+  --terra-950: #1c0903;
+  --terra-900: #2c0f05;
+  --terra-800: #4a1a0a;
+  --terra-600: #8f3815;
+  --terra-400: #d7773d;
+  --terra-200: #f3b98c;
+
+  --cream: #fbeee4;
+  --cream-2: rgba(251, 238, 228, 0.78);
+  --cream-3: rgba(251, 238, 228, 0.52);
+  --line: rgba(251, 238, 228, 0.18);
+
+  --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --gutter: clamp(20px, 5vw, 72px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--purple-950);
+  color: var(--cream);
+  font: 400 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { display: block; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+.sr-only { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; }
+h1 em, h2 em { font-style: italic; font-weight: 500; }
+
+.eyebrow {
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-2);
+  margin: 0 0 22px;
+}
+.eyebrow-ink { color: var(--terra-900); }
+
+.section-inner {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Halftone dot texture shared by every section, echoing the artwork. */
+.hero::after, .verdict::after, .provinces::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(251, 238, 228, 0.07) 1px, transparent 1.4px);
+  background-size: 5px 5px;
+  mix-blend-mode: overlay;
+}
+
+/* Top bar ------------------------------------------------------------------ */
+.topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26px var(--gutter);
+}
+.wordmark {
+  font: 600 15px/1 var(--display);
+  letter-spacing: 0.42em;
+  text-decoration: none;
+}
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(21, 7, 51, 0.35);
+  backdrop-filter: blur(8px);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #7cf0a8;
+  box-shadow: 0 0 0 0 rgba(124, 240, 168, 0.6);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 9px rgba(124, 240, 168, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(124, 240, 168, 0); }
+}
+
+/* I · Hero ----------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: clamp(120px, 18vh, 180px) var(--gutter) 40px;
+  background:
+    radial-gradient(55% 45% at 18% 52%, rgba(21, 7, 51, 0.62) 0%, rgba(21, 7, 51, 0) 100%),
+    linear-gradient(180deg, rgba(21, 7, 51, 0.55) 0%, rgba(21, 7, 51, 0) 42%),
+    linear-gradient(90deg, rgba(21, 7, 51, 0.35) 0%, rgba(21, 7, 51, 0) 60%),
+    url("/static/img/aqueduct.webp") 70% 100% / cover no-repeat,
+    var(--purple-800);
+  isolation: isolate;
+}
+.hero-inner { max-width: 760px; position: relative; z-index: 1; }
+.hero h1 {
+  font-size: clamp(3.4rem, 10vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  margin-bottom: 28px;
+  text-shadow: 0 2px 40px rgba(21, 7, 51, 0.35);
+}
+.lead {
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  color: var(--cream);
+  margin: 0 0 40px;
+  text-shadow: 0 1px 2px rgba(21, 7, 51, 0.7), 0 1px 18px rgba(21, 7, 51, 0.8);
+}
+
+.btn-salute {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 18px 30px 18px 26px;
+  border: 1px solid var(--cream);
+  border-radius: 2px;
+  background: var(--cream);
+  color: var(--purple-800);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 18px 50px -18px rgba(21, 7, 51, 0.8);
+}
+.btn-salute:hover { transform: translateY(-2px); }
+.btn-salute:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+.btn-salute-word { font: italic 600 34px/1 var(--display); }
+.btn-salute-sub {
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.is-done .btn-salute {
+  background: rgba(21, 7, 51, 0.55);
+  backdrop-filter: blur(8px);
+  color: var(--cream);
+  cursor: default;
+  transform: none;
+}
+
+.feedback {
+  min-height: 1.6em;
+  margin: 16px 0 0;
+  font: 500 12px/1.5 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--cream);
+  text-shadow: 0 1px 2px rgba(21, 7, 51, 0.8), 0 1px 14px rgba(21, 7, 51, 0.9);
+}
+
+.hero .feedback:not(:empty) {
+  display: inline-block;
+  padding: 8px 12px;
+  background: rgba(21, 7, 51, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.hero-facts {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 36px;
+  z-index: 1;
+  display: flex;
+  gap: clamp(22px, 4vw, 48px);
+  margin: 0;
+}
+.hero-facts dt {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-2);
+  margin-bottom: 8px;
+}
+.hero-facts dd { margin: 0; font: italic 500 30px/1 var(--display); }
+
+.scroll-cue {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 40px;
+  z-index: 1;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  writing-mode: vertical-rl;
+  color: var(--cream-2);
+}
+.scroll-cue::after {
+  content: "";
+  display: inline-block;
+  width: 1px; height: 54px;
+  margin-top: 14px;
+  background: linear-gradient(var(--cream-2), transparent);
+}
+
+/* II · Verdict ------------------------------------------------------------- */
+.verdict {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: 120px 0;
+  background:
+    linear-gradient(90deg, rgba(28, 9, 3, 0.75) 0%, rgba(28, 9, 3, 0.25) 55%, rgba(28, 9, 3, 0) 75%),
+    url("/static/img/amphora.webp") 85% 50% / cover no-repeat,
+    var(--terra-800);
+  isolation: isolate;
+}
+.verdict h2, .provinces h2 {
+  font-size: clamp(3rem, 7.5vw, 6.6rem);
+  line-height: 0.92;
+  margin-bottom: 28px;
+}
+.body {
+  max-width: 40ch;
+  font-size: 1.1rem;
+  color: var(--cream-2);
+  margin: 0 0 40px;
+}
+.vote { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn-vote {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 26px;
+  border: 1px solid rgba(251, 238, 228, 0.45);
+  border-radius: 2px;
+  background: rgba(28, 9, 3, 0.35);
+  backdrop-filter: blur(6px);
+  font: 500 13px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+.btn-vote:not(:disabled):hover { background: rgba(251, 238, 228, 0.12); border-color: var(--cream); }
+.btn-vote:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.thumb { width: 26px; height: 26px; }
+.thumb-down { transform: rotate(180deg); }
+.footnote {
+  max-width: 46ch;
+  margin: 36px 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--cream-3);
+}
+
+/* Chosen / not chosen, shared by the vote and province groups. */
+[data-group].is-done button { cursor: default; }
+[data-group].is-done button:not(.is-picked) { opacity: 0.35; }
+[data-group] button.is-picked,
+[data-group] button.is-picked:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--terra-900);
+}
+
+/* III · Annals ------------------------------------------------------------- */
+.annals { background: var(--terra-950); }
+.annals-banner {
+  min-height: clamp(460px, 82vh, 860px);
+  padding: clamp(90px, 14vh, 150px) 0 0;
+  background:
+    linear-gradient(180deg, rgba(28, 9, 3, 0) 70%, var(--terra-950) 100%),
+    url("/static/img/ruins.webp") 50% 100% / cover no-repeat,
+    var(--terra-600);
+}
+.annals-banner h2 {
+  font-size: clamp(2.8rem, 7vw, 6.2rem);
+  line-height: 0.95;
+  color: var(--terra-950);
+}
+
+.timeline {
+  list-style: none;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px var(--gutter) 140px;
+  position: relative;
+}
+.era {
+  display: grid;
+  grid-template-columns: clamp(64px, 12vw, 140px) 1fr;
+  gap: clamp(16px, 4vw, 48px);
+  padding: 46px 0;
+  border-top: 1px solid rgba(243, 185, 140, 0.16);
+}
+.era:last-child { border-bottom: 1px solid rgba(243, 185, 140, 0.16); }
+.numeral {
+  font: italic 500 clamp(2.6rem, 6vw, 4.6rem)/0.9 var(--display);
+  color: var(--terra-400);
+}
+.date {
+  margin: 0 0 10px;
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.2em;
+  color: var(--terra-200);
+}
+.era h3 {
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+.era-body > p { margin: 0 0 18px; color: var(--cream-2); max-width: 58ch; }
+.era-body > p.parallel {
+  margin: 0;
+  padding: 16px 18px;
+  border-left: 2px solid var(--terra-400);
+  background: rgba(215, 119, 61, 0.08);
+  color: var(--cream);
+}
+.parallel span {
+  display: block;
+  margin-bottom: 8px;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terra-200);
+}
+code {
+  font: 500 0.88em var(--mono);
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(251, 238, 228, 0.1);
+}
+
+/* IV · Provinces ----------------------------------------------------------- */
+.provinces {
+  position: relative;
+  padding: 140px 0;
+  background:
+    radial-gradient(80% 60% at 15% 0%, rgba(90, 43, 181, 0.55), transparent 70%),
+    var(--purple-900);
+  isolation: isolate;
+}
+.province-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.province-grid button {
+  min-height: 84px;
+  padding: 18px 20px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: rgba(251, 238, 228, 0.03);
+  font: 500 1.35rem/1.1 var(--display);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+.province-grid button:not(:disabled):hover { border-color: var(--cream-2); background: rgba(251, 238, 228, 0.08); }
+.province-grid button:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.province-grid button.is-picked { color: var(--purple-900); }
+
+/* Footer ------------------------------------------------------------------- */
+.footer {
+  padding: 70px 0 90px;
+  border-top: 1px solid var(--line);
+  background: var(--purple-950);
+}
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 34px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  font: italic 500 1.7rem/1.2 var(--display);
+}
+.fine { margin: 0; max-width: 60ch; color: var(--cream-3); font-size: 0.9rem; }
+
+/* Scroll reveal ------------------------------------------------------------ */
+/* Only hidden once JS is running, so content never stays invisible. */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .dot { animation: none; }
+}
+
+/* Small screens ------------------------------------------------------------ */
+@media (max-width: 860px) {
+  .province-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .verdict {
+    background:
+      linear-gradient(180deg, rgba(28, 9, 3, 0.82) 0%, rgba(28, 9, 3, 0.55) 60%, rgba(28, 9, 3, 0.85) 100%),
+      url("/static/img/amphora.webp") 78% 50% / cover no-repeat,
+      var(--terra-800);
+  }
+}
+@media (max-width: 560px) {
+  .hero { padding-top: 110px; padding-bottom: 130px; }
+  .scroll-cue { display: none; }
+  .hero-facts dd { font-size: 24px; }
+  .btn-salute { width: 100%; justify-content: center; }
+  .btn-vote { flex: 1 1 100%; justify-content: center; }
+  .province-grid button { min-height: 68px; font-size: 1.2rem; }
+}

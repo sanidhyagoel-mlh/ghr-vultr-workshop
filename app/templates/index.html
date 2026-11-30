@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Roads Lead to Rome · Vultr × Global Hack Week</title>
+  <meta name="description" content="A live workshop site, deployed on Vultr in front of you, counting every visitor with open-source Umami analytics.">
+  <meta name="theme-color" content="#2b1160">
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="/static/css/site.css?v={{ v }}">
+  {% if website_id %}<script defer src="/forum/tally.js" data-website-id="{{ website_id }}"></script>{% endif %}
+  <script defer src="/static/js/site.js?v={{ v }}"></script>
+</head>
+<body>
+
+<!-- Lucide "thumbs-up" icon (ISC license), reused for both thumbs -->
+<svg width="0" height="0" class="sr-only" aria-hidden="true">
+  <symbol id="thumb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 10v12"/>
+    <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <a class="wordmark" href="/">AQVEDVCT</a>
+  <span class="live-pill"><span class="dot"></span>Live on Vultr</span>
+</header>
+
+<main>
+  <!-- I · Hero ------------------------------------------------------------ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <p class="eyebrow">Global Hack Week · Vultr Workshop</p>
+      <h1 id="hero-title">All roads lead<br><em>to Rome.</em></h1>
+      <p class="lead">
+        You're standing on a server that didn't exist an hour ago.
+        It was deployed on Vultr in front of you, and right now it's counting you.
+      </p>
+
+      <div class="salute" data-once="ave">
+        <button class="btn-salute" type="button">
+          <span class="btn-salute-word">Ave!</span>
+          <span class="btn-salute-sub">Salute the legion</span>
+        </button>
+        <p class="feedback" aria-live="polite" data-done-text="Salutatus es. Your salute just reached the big screen."></p>
+      </div>
+    </div>
+
+    <dl class="hero-facts">
+      <div><dt>Servers</dt><dd>I</dd></div>
+      <div><dt>Containers</dt><dd>IV</dd></div>
+      <div><dt>Cookies</dt><dd>Nulla</dd></div>
+    </dl>
+
+    <a class="scroll-cue" href="#verdict">Scroll</a>
+  </section>
+
+  <!-- II · Pollice verso --------------------------------------------------- -->
+  <section class="verdict" id="verdict" aria-labelledby="verdict-title">
+    <div class="section-inner reveal">
+      <p class="eyebrow">II · Pollice verso</p>
+      <h2 id="verdict-title">The crowd<br><em>decides.</em></h2>
+      <p class="body">
+        In the arena, a gladiator's fate hung on the thumbs of the crowd.
+        Tonight our deploy gets the same treatment. Is this server worthy?
+      </p>
+
+      <div class="vote" data-group="vote">
+        <button class="btn-vote" type="button" data-choice="up">
+          <svg class="thumb"><use href="#thumb"/></svg>
+          <span>Spare it</span>
+        </button>
+        <button class="btn-vote" type="button" data-choice="down">
+          <svg class="thumb thumb-down"><use href="#thumb"/></svg>
+          <span>Condemn it</span>
+        </button>
+      </div>
+      <p class="feedback" aria-live="polite" data-done-text="Your verdict is in. Watch the big screen."></p>
+      <p class="footnote">Historians still argue about which way the thumb really pointed. We went with the one everyone knows.</p>
+    </div>
+  </section>
+
+  <!-- III · The annals ----------------------------------------------------- -->
+  <section class="annals" aria-labelledby="annals-title">
+    <div class="annals-banner">
+      <div class="section-inner reveal">
+        <p class="eyebrow eyebrow-ink">III · The Annals</p>
+        <h2 id="annals-title">From founding to fall,<br><em>in six deploys.</em></h2>
+      </div>
+    </div>
+
+    <ol class="timeline">
+      <li class="era reveal">
+        <span class="numeral">I</span>
+        <div class="era-body">
+          <p class="date">753 BC</p>
+          <h3>The founding</h3>
+          <p>Legend says Romulus ploughed a furrow around the Palatine Hill and called it a city.</p>
+          <p class="parallel"><span>On Vultr</span>Deploy a Cloud Compute instance: pick a region, a plan and the Docker image from the Marketplace. A city in about a minute.</p>
+        </div>
+      </li>
+      <li class="era reveal">
+        <span class="numeral">II</span>
+        <div class="era-body">
+          <p class="date">312 BC</p>
+          <h3>The Appian Way</h3>
+          <p>Appius Claudius began Rome's first great road, so the legions could march south fast.</p>
+          <p class="parallel"><span>On Vultr</span>SSH in. Your terminal is the road between your laptop and the server.</p>
+        </div>
+      </li>
+      <li class="era reveal">
+        <span class="numeral">III</span>
+        <div class="era-body">
+          <p class="date">312 BC</p>
+          <h3>The first aqueduct</h3>
+          <p>Same censor, same year: the Aqua Appia began carrying fresh water into the city.</p>
+          <p class="parallel"><span>On Vultr</span><code>docker compose up</code> and four containers flow in: nginx, Flask, Umami and PostgreSQL.</p>
+        </div>
+      </li>
+      <li class="era reveal">
+        <span class="numeral">IV</span>
+        <div class="era-body">
+          <p class="date">27 BC</p>
+          <h3>Pax Romana</h3>
+          <p>Augustus became the first emperor, and two centuries of relative peace began.</p>
+          <p class="parallel"><span>On Vultr</span>Keep the peace: a Vultr Cloud Firewall in front, and nginx rate limits that turn floods into polite 429s.</p>
+        </div>
+      </li>
+      <li class="era reveal">
+        <span class="numeral">V</span>
+        <div class="era-body">
+          <p class="date">AD 117</p>
+          <h3>The greatest extent</h3>
+          <p>Under Trajan the empire stretched from Britain to Mesopotamia.</p>
+          <p class="parallel"><span>On Vultr</span>Scale out with snapshots, bigger plans and load balancers, across data centers on six continents.</p>
+        </div>
+      </li>
+      <li class="era reveal">
+        <span class="numeral">VI</span>
+        <div class="era-body">
+          <p class="date">AD 476</p>
+          <h3>The fall</h3>
+          <p>The last western emperor, Romulus Augustulus, was deposed.</p>
+          <p class="parallel"><span>On Vultr</span>Destroy what you don't need. A stopped instance is still billed; a destroyed one isn't.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- IV · The provinces --------------------------------------------------- -->
+  <section class="provinces" aria-labelledby="provinces-title">
+    <div class="section-inner reveal">
+      <p class="eyebrow">IV · The Provinces</p>
+      <h2 id="provinces-title">Where do you<br><em>hail from, citizen?</em></h2>
+      <div class="province-grid" data-group="province">
+        <button type="button" data-choice="na">North America</button>
+        <button type="button" data-choice="latam">Latin America</button>
+        <button type="button" data-choice="europe">Europe</button>
+        <button type="button" data-choice="africa">Africa</button>
+        <button type="button" data-choice="mena">Middle East</button>
+        <button type="button" data-choice="south-asia">South Asia</button>
+        <button type="button" data-choice="east-asia">East &amp; SE Asia</button>
+        <button type="button" data-choice="oceania">Oceania</button>
+      </div>
+      <p class="feedback" aria-live="polite" data-done-text="Noted. Your province just lit up on the big screen."></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="section-inner">
+    <p class="eyebrow">Built in the open</p>
+    <ul class="stack">
+      <li>Vultr Cloud Compute</li>
+      <li>nginx</li>
+      <li>Flask</li>
+      <li>Umami</li>
+      <li>PostgreSQL</li>
+    </ul>
+    <p class="fine">
+      Analytics by Umami: no cookies, and your IP address is never stored.
+      MIT licensed.{% if repo_url %} <a href="{{ repo_url }}" rel="noopener">Read the source</a>.{% endif %}
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
