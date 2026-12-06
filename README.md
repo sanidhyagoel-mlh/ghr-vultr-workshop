@@ -74,11 +74,30 @@ Create a **Firewall Group** and attach it to the instance:
 ### 3. Deploy
 ```bash
 ssh root@YOUR_SERVER_IP
-git clone https://github.com/YOUR_ORG/aqueduct.git
-cd aqueduct
-./scripts/generate-env.sh          # writes .env with random secrets, prints the /admin password
+```
+
+**Get the code.** If the repo is public, just `git clone https://github.com/OWNER/REPO.git`.
+If it's private, give the server a read-only *deploy key*. Only the public half is ever shown:
+```bash
+ssh-keygen -t ed25519 -N "" -f ~/.ssh/deploy_key
+cat ~/.ssh/deploy_key.pub        # public key: safe to show. Never cat the file without .pub
+```
+Add that public key at GitHub → repo → **Settings → Deploy keys → Add deploy key** (leave
+"Allow write access" off), then:
+```bash
+GIT_SSH_COMMAND='ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new' \
+  git clone git@github.com:OWNER/REPO.git
+cd REPO
+```
+
+**Configure and start.** The script asks you to type the `/admin` password (hidden) and
+generates every other secret itself. Nothing secret is printed:
+```bash
+./scripts/generate-env.sh
 docker compose up -d --build
 ```
+
+Don't run `cat .env`, `docker compose config` or `docker inspect` on a stream: they print secrets.
 
 Open `http://YOUR_SERVER_IP`. On first boot the app logs in to Umami, replaces its default
 `admin / umami` password with the random one in `.env`, and creates the website entry.
@@ -110,7 +129,7 @@ All settings live in `.env` (see `.env.example`). Useful ones:
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ADMIN_PASSWORD` | random | Password for `/admin` |
+| `ADMIN_PASSWORD` | you type it | Password for `/admin` (set by `generate-env.sh`) |
 | `STATS_WINDOW_HOURS` | `12` | How far back the dashboard totals look |
 | `GITHUB_REPO_URL` | empty | Shows a "Read the source" link in the footer |
 | `SITE_DOMAIN` | `localhost` | The domain recorded in Umami |
